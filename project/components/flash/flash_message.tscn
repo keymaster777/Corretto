@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/flash/flash_message.gd" id="1_msg"]
+
+[node name="FlashMessage" type="PanelContainer"]
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_type_variation = &"Flash"
+script = ExtResource("1_msg")
+
+[node name="Label" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FlashText"
+text = "Message"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,62 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/option_stepper.gd" id="1_step"]
+
+[node name="OptionStepper" type="Button"]
+custom_minimum_size = Vector2(0, 48)
+script = ExtResource("1_step")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Prev" type="Button" parent="Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Arrow"
+text = "<"
+
+[node name="Lines" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="Title" type="Label" parent="Row/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StepTitle"
+text = "OPTION"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="Value" type="Label" parent="Row/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StepValue"
+text = "Off"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Next" type="Button" parent="Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Arrow"
+text = ">"
+
+[connection signal="pressed" from="Row/Prev" to="." method="_on_prev_pressed"]
+[connection signal="pressed" from="Row/Next" to="." method="_on_next_pressed"]

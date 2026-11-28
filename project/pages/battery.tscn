@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://pages/battery.gd" id="1_page"]
+[ext_resource type="PackedScene" path="res://components/stat_tile.tscn" id="2_tile"]
+[ext_resource type="PackedScene" path="res://components/graph_panel.tscn" id="3_graph"]
+
+[node name="Battery" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1_page")
+
+[node name="Tiles" type="GridContainer" parent="."]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="Now" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Now"
+accent = Color(0.29, 0.87, 0.5, 1)
+live_key = "bat"
+live_suffix = "%"
+
+[node name="Drain" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Awake drain"
+accent = Color(0.29, 0.87, 0.5, 1)
+
+[node name="SleepDrain" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Sleep drain"
+accent = Color(0.29, 0.87, 0.5, 1)
+
+[node name="Charging" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Charging"
+accent = Color(0.29, 0.87, 0.5, 1)
+
+[node name="BatteryGraph" parent="." instance=ExtResource("3_graph")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Battery %"
+color = Color(0.29, 0.87, 0.5, 1)
+series = "bat"
+fixed_max = true
+connect_gaps = true
+
+[node name="VoltageGraph" parent="." instance=ExtResource("3_graph")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Voltage (V)"
+color = Color(0.23, 0.7, 0.4, 1)
+series = "volts"
+decimals = 2
+fixed_min = false
+bands = Array[String](["plugged", "asleep"])
+connect_gaps = true

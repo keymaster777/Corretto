@@ -1,0 +1,34 @@
+{
+  "version": 4,
+  "name": "corretto.zip",
+  "items": [
+    "Corretto.sh",
+    "corretto"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Corretto",
+    "porter": [
+      "Riley"
+    ],
+    "desc": "A system monitor for your handheld. A small background logger records battery, power draw, CPU, temperature and memory over time, and Corretto shows how your device has been doing: battery drain while awake and asleep, estimated runtime, and graphs of everything it logged.",
+    "desc_md": null,
+    "inst": "Ready to run. The first launch starts a recording session in the background, which keeps running after you quit. Open Corretto again later to see the stats it collected. Start and stop sessions, and set how often and how long they record, from the sidebar.",
+    "inst_md": null,
+    "genres": [
+      "other"
+    ],
+    "image": null,
+    "rtr": true,
+    "exp": false,
+    "runtime": [
+      "godot_4.3.squashfs",
+      "weston_pkg_0.2.squashfs"
+    ],
+    "store": [],
+    "availability": "full",
+    "reqs": [],
+    "arch": [],
+    "min_glibc": ""
+  }
+}

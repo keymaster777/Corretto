@@ -1,0 +1,194 @@
+[gd_scene load_steps=12 format=3 uid="uid://bc6rpuib8gm8u"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Theme" uid="uid://bdc81m4ieyj8o" path="res://theme/corretto_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://pages/overview.tscn" id="3_overview"]
+[ext_resource type="PackedScene" path="res://pages/battery.tscn" id="4_battery"]
+[ext_resource type="PackedScene" path="res://pages/power.tscn" id="5_power"]
+[ext_resource type="PackedScene" path="res://pages/cpu.tscn" id="6_cpu"]
+[ext_resource type="PackedScene" path="res://pages/thermal.tscn" id="7_thermal"]
+[ext_resource type="PackedScene" path="res://pages/memory.tscn" id="8_memory"]
+[ext_resource type="PackedScene" path="res://components/option_stepper.tscn" id="9_stepper"]
+[ext_resource type="PackedScene" path="res://components/flash/flash_box.tscn" id="10_flash"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qg0s6"]
+bg_color = Color(0.219608, 0.741176, 0.972549, 1)
+border_width_left = 2
+border_color = Color(0.219608, 0.741176, 0.972549, 1)
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627, 0.0784, 0.0941, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Body" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Sidebar" type="VBoxContainer" parent="Margin/Body"]
+custom_minimum_size = Vector2(156, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Margin/Body/Sidebar"]
+layout_mode = 2
+theme_type_variation = &"HeaderTitle"
+text = "Corretto"
+horizontal_alignment = 1
+
+[node name="Probe" parent="Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Probe every"
+options = PackedStringArray("3 s", "5 s", "10 s", "15 s", "20 s", "30 s", "45 s", "60 s")
+values = PackedInt32Array(3, 5, 10, 15, 20, 30, 45, 60)
+index = 3
+
+[node name="Length" parent="Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Session length"
+options = PackedStringArray("30 min", "1 hour", "2 hours", "3 hours", "4 hours", "6 hours", "8 hours", "Until power off")
+values = PackedInt32Array(1800, 3600, 7200, 10800, 14400, 21600, 28800, 0)
+index = 1
+
+[node name="Spacer" type="Control" parent="Margin/Body/Sidebar"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RecordingLabel" type="Label" parent="Margin/Body/Sidebar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"Recording"
+text = "Recording, 1h 00m left"
+horizontal_alignment = 1
+
+[node name="Viewing" parent="Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Viewing session"
+options = PackedStringArray()
+values = PackedInt32Array()
+empty_text = "None yet"
+
+[node name="PageSelect" parent="Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Current Page"
+options = PackedStringArray("Overview")
+values = PackedInt32Array()
+
+[node name="SessionButton" type="Button" parent="Margin/Body/Sidebar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"StartButton"
+text = "New Session"
+
+[node name="QuitButton" type="Button" parent="Margin/Body/Sidebar"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"QuitButton"
+text = "Quit"
+
+[node name="VSeparator" type="VSeparator" parent="Margin/Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+theme_override_styles/separator = SubResource("StyleBoxFlat_qg0s6")
+
+[node name="Pages" type="TabContainer" parent="Margin/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+current_tab = 0
+tabs_visible = false
+
+[node name="Overview" parent="Margin/Body/Pages" instance=ExtResource("3_overview")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Battery" parent="Margin/Body/Pages" instance=ExtResource("4_battery")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Power" parent="Margin/Body/Pages" instance=ExtResource("5_power")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="CPU" parent="Margin/Body/Pages" instance=ExtResource("6_cpu")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="Thermal" parent="Margin/Body/Pages" instance=ExtResource("7_thermal")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="Memory" parent="Margin/Body/Pages" instance=ExtResource("8_memory")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 5
+
+[node name="FlashBox" parent="." instance=ExtResource("10_flash")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="LiveTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 15.0
+autostart = true
+
+[connection signal="changed" from="Margin/Body/Sidebar/Probe" to="." method="_on_probe_changed"]
+[connection signal="changed" from="Margin/Body/Sidebar/Length" to="." method="_on_length_changed"]
+[connection signal="changed" from="Margin/Body/Sidebar/Viewing" to="." method="_on_viewing_changed"]
+[connection signal="changed" from="Margin/Body/Sidebar/PageSelect" to="." method="_on_page_select_changed"]
+[connection signal="pressed" from="Margin/Body/Sidebar/SessionButton" to="." method="_on_session_button_pressed"]
+[connection signal="pressed" from="Margin/Body/Sidebar/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="tab_changed" from="Margin/Body/Pages" to="." method="_on_pages_tab_changed"]
+[connection signal="timeout" from="LiveTimer" to="." method="_on_live_timer_timeout"]
+[connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]

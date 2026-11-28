@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://components/graph_panel.gd" id="1_panel"]
+[ext_resource type="Script" path="res://components/graph_plot.gd" id="2_plot"]
+[ext_resource type="PackedScene" path="res://components/legend_item.tscn" id="3_legend"]
+
+[node name="GraphPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 80)
+size_flags_vertical = 3
+theme_type_variation = &"GraphBox"
+script = ExtResource("1_panel")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Layout/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"GraphTitle"
+text = "Graph"
+
+[node name="Note" type="Label" parent="Layout/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Legend"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Legend" type="HBoxContainer" parent="Layout/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Charger" parent="Layout/Header/Legend" instance=ExtResource("3_legend")]
+layout_mode = 2
+band = "plugged"
+
+[node name="Asleep" parent="Layout/Header/Legend" instance=ExtResource("3_legend")]
+layout_mode = 2
+band = "asleep"
+
+[node name="CorrettoOpen" parent="Layout/Header/Legend" instance=ExtResource("3_legend")]
+layout_mode = 2
+band = "app"
+
+[node name="Plot" type="Control" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2_plot")
+
+[node name="Empty" type="Label" parent="Layout/Plot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Dim"
+text = "No samples yet"
+horizontal_alignment = 1
+vertical_alignment = 1

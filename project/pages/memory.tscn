@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://pages/memory.gd" id="1_page"]
+[ext_resource type="PackedScene" path="res://components/stat_tile.tscn" id="2_tile"]
+[ext_resource type="PackedScene" path="res://components/graph_panel.tscn" id="3_graph"]
+
+[node name="Memory" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1_page")
+
+[node name="Tiles" type="GridContainer" parent="."]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Now" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Memory now"
+sub = "in use"
+accent = Color(0.75, 0.52, 0.99, 1)
+live_key = "mem_pct"
+live_suffix = " %"
+
+[node name="AvgMemory" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Avg memory"
+accent = Color(0.75, 0.52, 0.99, 1)
+
+[node name="MemoryGraph" parent="." instance=ExtResource("3_graph")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Memory in use (%)"
+color = Color(0.75, 0.52, 0.99, 1)
+series = "mem_pct"
+fixed_max = true
+bands = Array[String](["asleep", "app"])

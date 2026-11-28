@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./Corretto.sh</path>
+    <name>Corretto</name>
+    <desc>Logs battery, power, CPU, temperature and memory in the background and shows the stats over time.</desc>
+    <releasedate>20261127T000000</releasedate>
+    <developer>Riley</developer>
+    <publisher>Riley</publisher>
+    <genre>Other</genre>
+    <image>./corretto/screenshot.png</image>
+  </game>
+</gameList>

@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/legend_item.gd" id="1_legend"]
+
+[node name="LegendItem" type="HBoxContainer"]
+theme_override_constants/separation = 3
+script = ExtResource("1_legend")
+
+[node name="Swatch" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.29, 0.87, 0.5, 0.8)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"Legend"
+text = "charger"

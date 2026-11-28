@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://pages/thermal.gd" id="1_page"]
+[ext_resource type="PackedScene" path="res://components/stat_tile.tscn" id="2_tile"]
+[ext_resource type="PackedScene" path="res://components/graph_panel.tscn" id="3_graph"]
+
+[node name="Thermal" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1_page")
+
+[node name="Tiles" type="GridContainer" parent="."]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="Now" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Now"
+sub = "hottest CPU zone"
+accent = Color(0.97, 0.44, 0.44, 1)
+live_key = "temp"
+live_suffix = " °C"
+
+[node name="Average" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Average"
+accent = Color(0.97, 0.44, 0.44, 1)
+
+[node name="Peak" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Peak"
+accent = Color(0.97, 0.44, 0.44, 1)
+
+[node name="Coolest" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Coolest"
+accent = Color(0.97, 0.44, 0.44, 1)
+
+[node name="TempGraph" parent="." instance=ExtResource("3_graph")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Temperature (°C)"
+color = Color(0.97, 0.44, 0.44, 1)
+series = "temp"
+fixed_min = false

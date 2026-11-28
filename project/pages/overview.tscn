@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://pages/overview.gd" id="1_page"]
+[ext_resource type="PackedScene" path="res://components/stat_tile.tscn" id="2_tile"]
+[ext_resource type="PackedScene" path="res://components/graph_panel.tscn" id="3_graph"]
+
+[node name="Overview" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1_page")
+
+[node name="Tiles" type="GridContainer" parent="."]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="Battery" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Battery"
+accent = Color(0.29, 0.87, 0.5, 1)
+live_key = "bat"
+live_suffix = "%"
+
+[node name="Drain" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Awake drain"
+accent = Color(0.29, 0.87, 0.5, 1)
+
+[node name="TimeLeft" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Time left"
+sub = "at awake drain"
+accent = Color(0.29, 0.87, 0.5, 1)
+
+[node name="SleepDrain" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Sleep drain"
+accent = Color(0.72, 0.76, 0.86, 1)
+
+[node name="Power" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Avg power"
+accent = Color(0.98, 0.75, 0.14, 1)
+
+[node name="Cpu" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Avg CPU"
+accent = Color(0.38, 0.65, 0.98, 1)
+
+[node name="Temp" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Avg temp"
+accent = Color(0.97, 0.44, 0.44, 1)
+
+[node name="Session" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Session"
+accent = Color(0.29, 0.87, 0.5, 1)
+
+[node name="Summary" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="BatteryGraph" parent="." instance=ExtResource("3_graph")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Battery %"
+color = Color(0.29, 0.87, 0.5, 1)
+series = "bat"
+fixed_max = true
+connect_gaps = true
