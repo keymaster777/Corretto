@@ -2,6 +2,7 @@
 
 A PortMaster app that monitors a handheld's battery, power draw, CPU, temperature and memory over time.
 
+![Picture of a kind of mid stat page for resource usage](https://github.com/keymaster777/Corretto/blob/main/port/corretto/screenshot.png)
 
 - `port/corretto/corretto_logger.sh` is the logger, in plain POSIX sh for BusyBox. Each run records one session to `data/sessions/<start time>.csv`, a row every `interval` seconds (15 by default), and ends after `length` seconds or with the device. It keeps the newest 5 sessions. Nothing runs while the device is suspended, so each row also records `slept`, how long the logger slept before it: `sleep` counts awake time only, so any more time on the clock was spent suspended. That's how the app tells time asleep from time awake (`/proc/uptime` counts suspended time too, so it can't). Only one logger runs at a time (`data/logger.pid`), and a session left running until power off is trimmed to its newest rows past `max_rows`. A `samples.csv` from before sessions is converted into a session.
 - `project/` is the Godot app. It uses stock Godot 4.3 classes only, so PortMaster's runtime can run it. It shows a session's drain rates while awake and asleep, estimated runtime and graphs, with live readings from sysfs. Averages leave out samples taken while Corretto was open.
