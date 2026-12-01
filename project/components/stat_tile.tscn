@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://components/stat_tile.gd" id="1_tile"]
+[ext_resource type="Script" path="res://components/carousel_label.gd" id="2_carousel"]
 
 [node name="StatTile" type="PanelContainer"]
 size_flags_horizontal = 3
@@ -25,11 +26,11 @@ layout_mode = 2
 theme_type_variation = &"TileValue"
 text = "--"
 clip_text = true
-text_overrun_behavior = 3
+script = ExtResource("2_carousel")
 
 [node name="Sub" type="Label" parent="Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TileSub"
 clip_text = true
-text_overrun_behavior = 3
+script = ExtResource("2_carousel")

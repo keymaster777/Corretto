@@ -1,8 +1,8 @@
-[gd_scene load_steps=12 format=3 uid="uid://bc6rpuib8gm8u"]
+[gd_scene load_steps=15 format=3 uid="uid://bc6rpuib8gm8u"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Theme" uid="uid://bdc81m4ieyj8o" path="res://theme/corretto_theme.tres" id="2_theme"]
-[ext_resource type="PackedScene" path="res://pages/overview.tscn" id="3_overview"]
+[ext_resource type="PackedScene" path="res://pages/home.tscn" id="3_home"]
 [ext_resource type="PackedScene" path="res://pages/battery.tscn" id="4_battery"]
 [ext_resource type="PackedScene" path="res://pages/power.tscn" id="5_power"]
 [ext_resource type="PackedScene" path="res://pages/cpu.tscn" id="6_cpu"]
@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" path="res://pages/memory.tscn" id="8_memory"]
 [ext_resource type="PackedScene" path="res://components/option_stepper.tscn" id="9_stepper"]
 [ext_resource type="PackedScene" path="res://components/flash/flash_box.tscn" id="10_flash"]
+[ext_resource type="PackedScene" path="res://components/overlay/overlay_container.tscn" id="11_overlay"]
+[ext_resource type="PackedScene" path="res://pages/gpu.tscn" id="12_gpu"]
+[ext_resource type="Script" path="res://components/session_list/rec_dot.gd" id="13_dot"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qg0s6"]
 bg_color = Color(0.219608, 0.741176, 0.972549, 1)
@@ -23,10 +26,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_theme")
+mouse_filter = 2
 script = ExtResource("1_main")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Layer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="Layer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="Background" type="ColorRect" parent="Layer/UI"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,7 +51,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0627, 0.0784, 0.0941, 1)
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="Layer/UI"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,121 +63,255 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="Body" type="HBoxContainer" parent="Margin"]
+[node name="Body" type="HBoxContainer" parent="Layer/UI/Margin"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="Sidebar" type="VBoxContainer" parent="Margin/Body"]
-custom_minimum_size = Vector2(156, 0)
+[node name="Sidebar" type="VBoxContainer" parent="Layer/UI/Margin/Body"]
+custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="Margin/Body/Sidebar"]
+[node name="Title" type="Label" parent="Layer/UI/Margin/Body/Sidebar"]
 layout_mode = 2
 theme_type_variation = &"HeaderTitle"
 text = "Corretto"
 horizontal_alignment = 1
 
-[node name="Probe" parent="Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
+[node name="Probe" parent="Layer/UI/Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Probe every"
 options = PackedStringArray("3 s", "5 s", "10 s", "15 s", "20 s", "30 s", "45 s", "60 s")
 values = PackedInt32Array(3, 5, 10, 15, 20, 30, 45, 60)
 index = 3
+press_cycles = true
 
-[node name="Length" parent="Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
+[node name="Length" parent="Layer/UI/Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Session length"
 options = PackedStringArray("30 min", "1 hour", "2 hours", "3 hours", "4 hours", "6 hours", "8 hours", "Until power off")
 values = PackedInt32Array(1800, 3600, 7200, 10800, 14400, 21600, 28800, 0)
 index = 1
+press_cycles = true
 
-[node name="Spacer" type="Control" parent="Margin/Body/Sidebar"]
+[node name="Spacer" type="Control" parent="Layer/UI/Margin/Body/Sidebar"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RecordingLabel" type="Label" parent="Margin/Body/Sidebar"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_type_variation = &"Recording"
-text = "Recording, 1h 00m left"
-horizontal_alignment = 1
-
-[node name="Viewing" parent="Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
-unique_name_in_owner = true
-layout_mode = 2
-title = "Viewing session"
-options = PackedStringArray()
-values = PackedInt32Array()
-empty_text = "None yet"
-
-[node name="PageSelect" parent="Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
+[node name="PageSelect" parent="Layer/UI/Margin/Body/Sidebar" instance=ExtResource("9_stepper")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Current Page"
-options = PackedStringArray("Overview")
+press_cycles = true
+options = PackedStringArray("Home")
 values = PackedInt32Array()
 
-[node name="SessionButton" type="Button" parent="Margin/Body/Sidebar"]
+[node name="SessionButton" type="Button" parent="Layer/UI/Margin/Body/Sidebar"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 theme_type_variation = &"StartButton"
 text = "New Session"
 
-[node name="QuitButton" type="Button" parent="Margin/Body/Sidebar"]
+[node name="QuitButton" type="Button" parent="Layer/UI/Margin/Body/Sidebar"]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme_type_variation = &"QuitButton"
 text = "Quit"
 
-[node name="VSeparator" type="VSeparator" parent="Margin/Body"]
+[node name="VSeparator" type="VSeparator" parent="Layer/UI/Margin/Body"]
 layout_mode = 2
 theme_override_constants/separation = 8
 theme_override_styles/separator = SubResource("StyleBoxFlat_qg0s6")
 
-[node name="Pages" type="TabContainer" parent="Margin/Body"]
+[node name="Right" type="VBoxContainer" parent="Layer/UI/Margin/Body"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="ViewBar" type="PanelContainer" parent="Layer/UI/Margin/Body/Right"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"GraphBox"
+
+[node name="Row" type="HBoxContainer" parent="Layer/UI/Margin/Body/Right/ViewBar"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Layer/UI/Margin/Body/Right/ViewBar/Row"]
+layout_mode = 2
+theme_type_variation = &"StepTitle"
+text = "Viewing"
+uppercase = true
+
+[node name="ViewName" type="Label" parent="Layer/UI/Margin/Body/Right/ViewBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StepValue"
+text = "Session"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ViewRecDot" type="Control" parent="Layer/UI/Margin/Body/Right/ViewBar/Row"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("13_dot")
+
+[node name="ViewDetails" type="Label" parent="Layer/UI/Margin/Body/Right/ViewBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "11/30 07:51 · 1h 00m"
+
+[node name="CompareBar" type="PanelContainer" parent="Layer/UI/Margin/Body/Right"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"GraphBox"
+
+[node name="Row" type="HBoxContainer" parent="Layer/UI/Margin/Body/Right/CompareBar"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+layout_mode = 2
+theme_type_variation = &"StepTitle"
+text = "Comparing"
+uppercase = true
+
+[node name="SwatchA" type="HBoxContainer" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Green" type="ColorRect" parent="Layer/UI/Margin/Body/Right/CompareBar/Row/SwatchA"]
+custom_minimum_size = Vector2(6, 3)
+layout_mode = 2
+color = Color(0.290196, 0.870588, 0.501961, 1)
+
+[node name="Yellow" type="ColorRect" parent="Layer/UI/Margin/Body/Right/CompareBar/Row/SwatchA"]
+custom_minimum_size = Vector2(6, 3)
+layout_mode = 2
+color = Color(0.98, 0.75, 0.14, 1)
+
+[node name="Blue" type="ColorRect" parent="Layer/UI/Margin/Body/Right/CompareBar/Row/SwatchA"]
+custom_minimum_size = Vector2(6, 3)
+layout_mode = 2
+color = Color(0.38, 0.65, 0.98, 1)
+
+[node name="CompareA" type="Label" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StepValue"
+text = "Session A"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="VsB" type="Label" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "vs"
+
+[node name="SwatchB" type="ColorRect" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+custom_minimum_size = Vector2(18, 3)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.9, 0.92, 0.96, 0.85)
+
+[node name="CompareB" type="Label" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StepValue"
+text = "Session B"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="VsC" type="Label" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "vs"
+
+[node name="SwatchC" type="ColorRect" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+visible = false
+custom_minimum_size = Vector2(18, 3)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.96, 0.45, 0.71, 0.9)
+
+[node name="CompareC" type="Label" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StepValue"
+text = "Session C"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Elapsed" type="Label" parent="Layer/UI/Margin/Body/Right/CompareBar/Row"]
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "by time since start"
+
+[node name="Pages" type="TabContainer" parent="Layer/UI/Margin/Body/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
 current_tab = 0
 tabs_visible = false
 
-[node name="Overview" parent="Margin/Body/Pages" instance=ExtResource("3_overview")]
+[node name="Home" parent="Layer/UI/Margin/Body/Right/Pages" instance=ExtResource("3_home")]
+unique_name_in_owner = true
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="Battery" parent="Margin/Body/Pages" instance=ExtResource("4_battery")]
+[node name="Battery" parent="Layer/UI/Margin/Body/Right/Pages" instance=ExtResource("4_battery")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Power" parent="Margin/Body/Pages" instance=ExtResource("5_power")]
+[node name="Power" parent="Layer/UI/Margin/Body/Right/Pages" instance=ExtResource("5_power")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="CPU" parent="Margin/Body/Pages" instance=ExtResource("6_cpu")]
+[node name="CPU" parent="Layer/UI/Margin/Body/Right/Pages" instance=ExtResource("6_cpu")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="Thermal" parent="Margin/Body/Pages" instance=ExtResource("7_thermal")]
+[node name="GPU" parent="Layer/UI/Margin/Body/Right/Pages" instance=ExtResource("12_gpu")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
-[node name="Memory" parent="Margin/Body/Pages" instance=ExtResource("8_memory")]
+[node name="Thermal" parent="Layer/UI/Margin/Body/Right/Pages" instance=ExtResource("7_thermal")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="FlashBox" parent="." instance=ExtResource("10_flash")]
+[node name="Memory" parent="Layer/UI/Margin/Body/Right/Pages" instance=ExtResource("8_memory")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 6
+
+[node name="FlashBox" parent="Layer/UI" instance=ExtResource("10_flash")]
 unique_name_in_owner = true
+z_index = 2
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -175,6 +325,10 @@ offset_bottom = -12.0
 grow_horizontal = 0
 grow_vertical = 0
 
+[node name="Overlay" parent="Layer/UI" instance=ExtResource("11_overlay")]
+unique_name_in_owner = true
+layout_mode = 1
+
 [node name="LiveTimer" type="Timer" parent="."]
 wait_time = 2.0
 autostart = true
@@ -183,12 +337,11 @@ autostart = true
 wait_time = 15.0
 autostart = true
 
-[connection signal="changed" from="Margin/Body/Sidebar/Probe" to="." method="_on_probe_changed"]
-[connection signal="changed" from="Margin/Body/Sidebar/Length" to="." method="_on_length_changed"]
-[connection signal="changed" from="Margin/Body/Sidebar/Viewing" to="." method="_on_viewing_changed"]
-[connection signal="changed" from="Margin/Body/Sidebar/PageSelect" to="." method="_on_page_select_changed"]
-[connection signal="pressed" from="Margin/Body/Sidebar/SessionButton" to="." method="_on_session_button_pressed"]
-[connection signal="pressed" from="Margin/Body/Sidebar/QuitButton" to="." method="_on_quit_button_pressed"]
-[connection signal="tab_changed" from="Margin/Body/Pages" to="." method="_on_pages_tab_changed"]
+[connection signal="changed" from="Layer/UI/Margin/Body/Sidebar/Probe" to="." method="_on_probe_changed"]
+[connection signal="changed" from="Layer/UI/Margin/Body/Sidebar/Length" to="." method="_on_length_changed"]
+[connection signal="changed" from="Layer/UI/Margin/Body/Sidebar/PageSelect" to="." method="_on_page_select_changed"]
+[connection signal="pressed" from="Layer/UI/Margin/Body/Sidebar/SessionButton" to="." method="_on_session_button_pressed"]
+[connection signal="pressed" from="Layer/UI/Margin/Body/Sidebar/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="tab_changed" from="Layer/UI/Margin/Body/Right/Pages" to="." method="_on_pages_tab_changed"]
 [connection signal="timeout" from="LiveTimer" to="." method="_on_live_timer_timeout"]
 [connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]

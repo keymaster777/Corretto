@@ -1,0 +1,16 @@
+{
+  "label": "Corretto",
+  "icon": "corretto.png",
+  "launch": "launch.sh",
+  "description": "Battery, power, CPU, temperature and memory over time",
+  "devices": [
+    "MIYOO_FLIP",
+    "TRIMUI_A133P",
+    "TRIMUI_SMART_PRO_S",
+    "GKD_PIXEL2",
+    "ANBERNIC_RGXX",
+    "OAKMOSS_A133P",
+    "DARKMOSS"
+  ],
+  "hideInSimpleMode": false
+}

@@ -6,6 +6,10 @@ var bat_dir := ""
 var ac_dirs := PackedStringArray()
 var thermal_files := PackedStringArray()
 var freq_files := PackedStringArray()
+## The GPU busy % file and GPU thermal zones, as corretto_logger.sh finds
+## them ("": none). The GPU page shows only when there's either.
+var gpu_busy_file := ""
+var gpu_temp_files := PackedStringArray()
 
 var _prev_total := -1.0
 var _prev_idle := -1.0
@@ -43,6 +47,32 @@ func _init() -> void:
 		if FileAccess.file_exists(f):
 			freq_files.append(f)
 
+	var busy := PackedStringArray(["/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage"])
+	for n in _entries("/sys/class/devfreq"):
+		var l := n.to_lower()
+		if l.contains("gpu") or l.contains("mali"):
+			busy.append("/sys/class/devfreq/%s/load" % n)
+	busy.append_array(["/sys/class/misc/mali0/device/utilisation", "/sys/class/misc/mali0/device/utilization"])
+	for n in _entries("/sys/devices/platform"):
+		var l := n.to_lower()
+		if l.contains("gpu") or l.contains("mali"):
+			busy.append("/sys/devices/platform/%s/utilisation" % n)
+	for f in busy:
+		if FileAccess.file_exists(f):
+			gpu_busy_file = f
+			break
+
+	for n in _entries("/sys/class/thermal"):
+		var z := "/sys/class/thermal/" + n
+		if n.begins_with("thermal_zone") and FileAccess.file_exists(z + "/temp"):
+			var zt := read_line(z + "/type").to_lower()
+			if zt.contains("gpu") or zt.contains("mali"):
+				gpu_temp_files.append(z + "/temp")
+
+
+func has_gpu() -> bool:
+	return not gpu_busy_file.is_empty() or not gpu_temp_files.is_empty()
+
 
 static func _entries(path: String) -> PackedStringArray:
 	# sysfs class entries are symlinks to directories, so take both lists
@@ -69,7 +99,7 @@ static func read_num(path: String) -> float:
 func read() -> Dictionary:
 	var r := {
 		"bat": NAN, "status": "", "plugged": false, "volts": NAN, "watts": NAN,
-		"cpu": NAN, "mhz": NAN, "temp": NAN, "mem_pct": NAN,
+		"cpu": NAN, "mhz": NAN, "temp": NAN, "mem_pct": NAN, "mem_mb": NAN,
 	}
 	if not bat_dir.is_empty():
 		r.bat = read_num(bat_dir + "/capacity")
@@ -121,6 +151,7 @@ func read() -> Dictionary:
 	var avail_kb: float = mem.get("MemAvailable", mem.get("MemFree", 0.0))
 	if total_kb > 0.0:
 		r.mem_pct = 100.0 * (total_kb - avail_kb) / total_kb
+		r.mem_mb = (total_kb - avail_kb) / 1024.0
 	return r
 
 

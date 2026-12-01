@@ -12,17 +12,7 @@ script = ExtResource("1_page")
 layout_mode = 2
 theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
-columns = 3
-
-[node name="Now" parent="Tiles" instance=ExtResource("2_tile")]
-unique_name_in_owner = true
-layout_mode = 2
-title = "Now"
-sub = "battery draw"
-accent = Color(0.98, 0.75, 0.14, 1)
-live_key = "watts"
-live_decimals = 2
-live_suffix = " W"
+columns = 2
 
 [node name="Average" parent="Tiles" instance=ExtResource("2_tile")]
 unique_name_in_owner = true

@@ -13,5 +13,8 @@ const BAND_LABELS := {
 	"asleep": "asleep",
 	"app": "Corretto open",
 }
+## The compared sessions' lines, on every graph, in the order they were
+## picked (the viewed session's keeps each graph's own color)
+const COMPARE: Array[Color] = [Color(0.9, 0.92, 0.96, 0.85), Color(0.96, 0.45, 0.71, 0.9)]
 const GOOD := Color("4ade80")
 const BAD := Color("f87171")

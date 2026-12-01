@@ -13,7 +13,7 @@ const LegendItem := preload("res://components/legend_item.gd")
 		if is_node_ready():
 			%Title.text = v
 @export var color := Color.WHITE
-## The DataStore column to plot: bat, volts, watts, cpu, mhz, temp, mem_pct
+## The DataStore column to plot: bat, volts, watts, cpu, mhz, temp, mem_pct, mem_mb, gpu_busy, gpu_temp
 @export var series := "bat"
 @export var decimals := 0
 
@@ -46,12 +46,18 @@ func set_note(text: String) -> void:
 	_note.text = text
 
 
-## Plots `series` over the page's range. ctx is what main.gd hands its pages.
+## Plots `series` over the page's range, and the compared sessions' behind it
+## when there are any. ctx is what main.gd hands its pages.
 func show_range(ctx: Dictionary) -> void:
 	var data: Data = ctx.data
 	var values: PackedFloat64Array = data.get(series)
 	var i0: int = ctx.i0
 	var i1: int = ctx.i1
+	var cmp: Array = ctx.get("compare", [])
+	var cmps: Array = []
+	for c in cmp:
+		var c_data: Data = c.data
+		cmps.append({"times": c_data.ts, "values": c_data.get(series), "shift": float(c.shift), "color": c.color})
 
 	var lo := INF
 	var hi := -INF
@@ -60,6 +66,11 @@ func show_range(ctx: Dictionary) -> void:
 		if not is_nan(v):
 			lo = minf(lo, v)
 			hi = maxf(hi, v)
+	for c in cmps:
+		for v in c.values:
+			if not is_nan(v):
+				lo = minf(lo, v)
+				hi = maxf(hi, v)
 	var has_data := lo != INF
 	if not has_data:
 		lo = 0.0
@@ -79,9 +90,13 @@ func show_range(ctx: Dictionary) -> void:
 	_plot.t0 = ctx.t0
 	_plot.t1 = ctx.t1
 	_plot.gap_s = INF if connect_gaps else maxf(ctx.interval * 4.0, Data.MAX_STEP_S)
+	_plot.cmps = cmps
+	_plot.elapsed_from = float(ctx.get("elapsed_from", NAN))
 	_plot.bands = []
 	var shown := {}
-	for key in bands:
+	# The bands are the viewed session's alone, so they're left off while
+	# comparing: they'd say nothing about the other line
+	for key in bands if cmp.is_empty() else []:
 		for s in ctx.spans.get(key, []):
 			_plot.bands.append([s[0], s[1], Palette.BANDS[key]])
 			shown[key] = true

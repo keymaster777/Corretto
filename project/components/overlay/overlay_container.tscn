@@ -1,0 +1,111 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://components/overlay/overlay_container.gd" id="1_ovl"]
+[ext_resource type="Script" path="res://components/overlay/window_overlay.gd" id="2_win"]
+[ext_resource type="PackedScene" path="res://components/keyboard/keyboard.tscn" id="3_kbd"]
+[ext_resource type="PackedScene" path="res://components/session_list/session_list.tscn" id="4_list"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.0627, 0.0784, 0.0941, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.219608, 0.741176, 0.972549, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dark"]
+bg_color = Color(0, 0, 0, 0.6)
+
+[node name="OverlayContainer" type="MarginContainer"]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ovl")
+
+[node name="OverlayWindow" type="Window" parent="."]
+unique_name_in_owner = true
+transparent_bg = true
+visible = false
+borderless = true
+transparent = true
+script = ExtResource("2_win")
+
+[node name="KeyboardCenter" type="CenterContainer" parent="OverlayWindow"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Keyboard" parent="OverlayWindow/KeyboardCenter" instance=ExtResource("3_kbd")]
+unique_name_in_owner = true
+visible = false
+z_index = 3
+layout_mode = 2
+mouse_filter = 0
+
+[node name="SessionListCenter" type="CenterContainer" parent="OverlayWindow"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SessionList" parent="OverlayWindow/SessionListCenter" instance=ExtResource("4_list")]
+unique_name_in_owner = true
+visible = false
+z_index = 3
+layout_mode = 2
+
+[node name="StatusCenter" type="CenterContainer" parent="OverlayWindow"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Status" type="PanelContainer" parent="OverlayWindow/StatusCenter"]
+unique_name_in_owner = true
+visible = false
+z_index = 3
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_status")
+
+[node name="VBox" type="VBoxContainer" parent="OverlayWindow/StatusCenter/Status"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="StatusTitle" type="Label" parent="OverlayWindow/StatusCenter/Status/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Building report"
+horizontal_alignment = 1
+
+[node name="StatusDetail" type="Label" parent="OverlayWindow/StatusCenter/Status/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+horizontal_alignment = 1
+
+[node name="DarkOut" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dark")

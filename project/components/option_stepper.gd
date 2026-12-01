@@ -2,8 +2,10 @@
 extends Button
 ## A sidebar option: its title over the current choice, between < > arrows.
 ## While it has focus, Left/Right step through the choices; the arrows do the
-## same for a pointer. The choices are set on the instance (or by set_options
-## for lists that change, like the saved sessions).
+## same for a pointer. With press_cycles, there are no arrows: each press steps
+## to the next choice, back to the first after the last, and Left/Right are
+## left to move the focus. The choices are set on the instance (or by
+## set_options for lists that change).
 
 signal changed(index: int)
 
@@ -21,6 +23,11 @@ signal changed(index: int)
 @export var index := 0:
 	set(v):
 		index = v
+		_apply()
+## Presses step through the choices, wrapping, in place of Left/Right
+@export var press_cycles := false:
+	set(v):
+		press_cycles = v
 		_apply()
 ## Shown when there are no choices
 @export var empty_text := "--"
@@ -57,7 +64,15 @@ func step(by: int) -> void:
 		changed.emit(index)
 
 
+func _pressed() -> void:
+	if press_cycles and not options.is_empty():
+		index = (index + 1) % options.size()
+		changed.emit(index)
+
+
 func _gui_input(event: InputEvent) -> void:
+	if press_cycles:
+		return
 	# Taken here so Left/Right don't move the focus away
 	if event.is_action_pressed("ui_left", true):
 		step(-1)
@@ -72,6 +87,8 @@ func _apply() -> void:
 		return
 	%Title.text = title
 	%Value.text = options[clampi(index, 0, options.size() - 1)] if not options.is_empty() else empty_text
+	%Prev.visible = not press_cycles
+	%Next.visible = not press_cycles
 	%Prev.disabled = index <= 0 or options.is_empty()
 	%Next.disabled = index >= options.size() - 1
 

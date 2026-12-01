@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://pages/gpu.gd" id="1_page"]
+[ext_resource type="PackedScene" path="res://components/graph_panel.tscn" id="3_graph"]
+
+[node name="GPU" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1_page")
+
+[node name="BusyGraph" parent="." instance=ExtResource("3_graph")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "GPU busy (%)"
+color = Color(0.18, 0.83, 0.75, 1)
+series = "gpu_busy"
+fixed_max = true
+bands = Array[String](["asleep", "app"])
+
+[node name="TempGraph" parent="." instance=ExtResource("3_graph")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "GPU temperature (°C)"
+color = Color(0.97, 0.44, 0.44, 1)
+series = "gpu_temp"
+fixed_min = false
+bands = Array[String](["asleep", "app"])

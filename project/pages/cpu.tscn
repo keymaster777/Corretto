@@ -12,31 +12,13 @@ script = ExtResource("1_page")
 layout_mode = 2
 theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
-columns = 4
-
-[node name="Now" parent="Tiles" instance=ExtResource("2_tile")]
-unique_name_in_owner = true
-layout_mode = 2
-title = "Now"
-sub = "busy"
-accent = Color(0.38, 0.65, 0.98, 1)
-live_key = "cpu"
-live_suffix = " %"
+columns = 2
 
 [node name="Average" parent="Tiles" instance=ExtResource("2_tile")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Average"
 accent = Color(0.38, 0.65, 0.98, 1)
-
-[node name="Clock" parent="Tiles" instance=ExtResource("2_tile")]
-unique_name_in_owner = true
-layout_mode = 2
-title = "Clock now"
-sub = "fastest core"
-accent = Color(0.38, 0.65, 0.98, 1)
-live_key = "mhz"
-live_suffix = " MHz"
 
 [node name="AvgClock" parent="Tiles" instance=ExtResource("2_tile")]
 unique_name_in_owner = true

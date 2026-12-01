@@ -32,22 +32,13 @@ CONFDIR="$GAMEDIR/conf/"
 $ESUDO mkdir -p "${CONFDIR}"
 
 # Background logger: records a session of battery, power, CPU, thermal and
-# memory samples into data/sessions/. It runs in its own session, outside
-# Weston, so it keeps going after Corretto quits; Corretto reads what it logged
-# on the next launch. Sessions are started from Corretto's sidebar; this only
-# starts the very first one (and converts a log from before sessions). The
-# logger itself makes sure only one runs.
+# memory samples into data/sessions/. Nothing starts it here: Corretto starts
+# it from New Session in the sidebar, in its own session, so it keeps going
+# after Corretto quits; Corretto reads what it logged on the next launch.
 DATADIR="$GAMEDIR/data"
 LOGGER="$GAMEDIR/corretto_logger.sh"
 mkdir -p "$DATADIR" 2>/dev/null || $ESUDO mkdir -p "$DATADIR"
 touch "$DATADIR/app_open" 2>/dev/null || $ESUDO touch "$DATADIR/app_open"
-if [ ! -d "$DATADIR/sessions" ] || [ -f "$DATADIR/samples.csv" ]; then
-  if command -v setsid >/dev/null 2>&1; then
-    setsid sh "$LOGGER" "$DATADIR" </dev/null >/dev/null 2>&1 &
-  else
-    nohup sh "$LOGGER" "$DATADIR" </dev/null >/dev/null 2>&1 &
-  fi
-fi
 
 # Mount Weston runtime
 weston_dir=/tmp/weston

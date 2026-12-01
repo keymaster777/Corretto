@@ -12,20 +12,25 @@ script = ExtResource("1_page")
 layout_mode = 2
 theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
-columns = 4
+columns = 3
 
-[node name="Now" parent="Tiles" instance=ExtResource("2_tile")]
+[node name="Range" parent="Tiles" instance=ExtResource("2_tile")]
 unique_name_in_owner = true
 layout_mode = 2
-title = "Now"
+title = "Battery"
 accent = Color(0.29, 0.87, 0.5, 1)
-live_key = "bat"
-live_suffix = "%"
 
 [node name="Drain" parent="Tiles" instance=ExtResource("2_tile")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Awake drain"
+accent = Color(0.29, 0.87, 0.5, 1)
+
+[node name="TimeLeft" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Time left"
+sub = "at awake drain"
 accent = Color(0.29, 0.87, 0.5, 1)
 
 [node name="SleepDrain" parent="Tiles" instance=ExtResource("2_tile")]
@@ -39,6 +44,19 @@ unique_name_in_owner = true
 layout_mode = 2
 title = "Charging"
 accent = Color(0.29, 0.87, 0.5, 1)
+
+[node name="Session" parent="Tiles" instance=ExtResource("2_tile")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Session"
+accent = Color(0.29, 0.87, 0.5, 1)
+
+[node name="Summary" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="BatteryGraph" parent="." instance=ExtResource("3_graph")]
 unique_name_in_owner = true

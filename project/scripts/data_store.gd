@@ -21,6 +21,14 @@ var cpu := PackedFloat64Array()
 var mhz := PackedFloat64Array()
 var temp := PackedFloat64Array()
 var mem_pct := PackedFloat64Array()
+## Memory in use, in MB
+var mem_mb := PackedFloat64Array()
+## All the memory there is, in MB, from the last sample that has it (NAN: none)
+var mem_total_mb := NAN
+## GPU busy % and the hottest GPU zone, °C (NAN in logs from before they were
+## logged, or where the device has neither)
+var gpu_busy := PackedFloat64Array()
+var gpu_temp := PackedFloat64Array()
 ## 1 when on a charger (or charging / full / not charging)
 var plugged := PackedByteArray()
 ## 1 when Corretto itself was open
@@ -43,7 +51,9 @@ func load_csv(path: String) -> bool:
 	ts = PackedFloat64Array(); uptime = PackedFloat64Array(); slept = PackedFloat64Array(); bat = PackedFloat64Array()
 	volts = PackedFloat64Array(); watts = PackedFloat64Array(); cpu = PackedFloat64Array()
 	mhz = PackedFloat64Array(); temp = PackedFloat64Array(); mem_pct = PackedFloat64Array()
+	mem_mb = PackedFloat64Array(); gpu_busy = PackedFloat64Array(); gpu_temp = PackedFloat64Array()
 	plugged = PackedByteArray(); app = PackedByteArray()
+	mem_total_mb = NAN
 	var f := FileAccess.open(path, FileAccess.READ)
 	if f == null:
 		return false
@@ -76,6 +86,8 @@ func load_csv(path: String) -> bool:
 	var c_mu: int = col.get("mem_used_kb", -1)
 	var c_mt: int = col.get("mem_total_kb", -1)
 	var c_app: int = col.get("app", -1)
+	var c_gb: int = col.get("gpu_busy", -1)
+	var c_gt: int = col.get("gpu_temp_mc", -1)
 
 	var last_ts := -1.0
 	for li in range(1, lines.size()):
@@ -105,6 +117,11 @@ func load_csv(path: String) -> bool:
 		var mu := _num(p[c_mu]) if c_mu >= 0 else NAN
 		var mt := _num(p[c_mt]) if c_mt >= 0 else NAN
 		mem_pct.append(100.0 * mu / mt if mt > 0.0 else NAN)
+		mem_mb.append(mu / 1024.0)
+		if mt > 0.0:
+			mem_total_mb = mt / 1024.0
+		gpu_busy.append(_num(p[c_gb]) if c_gb >= 0 else NAN)
+		gpu_temp.append(Sys.normalize_temp(_num(p[c_gt])) if c_gt >= 0 else NAN)
 		app.append(1 if c_app >= 0 and p[c_app] == "1" else 0)
 	return true
 
