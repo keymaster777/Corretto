@@ -32,8 +32,13 @@ GODOT=/path/to/godot-4.3 RUNTIME=/path/to/sbc-template ./build.sh
 
 
 ## Todo
-- Clean up arrows in buttons
 - Maybe have option to use cfw specific batt percentage curves, I think its just muos and knulli doing this
 - Maybe have the logger emit a tone when a session is done recording
 - Have settings page for various tweaks, like what graphs are included in saved reports, setting for playing a tone when session is done recording, etc...
 - Calculate the last digit of pi
+
+## AI Disclosure (2 out of 5 🤖)
+This project is much more simple than it looks at first glance, the shell probing does the work, I just made a nice UI/UX to compliment it. I borrowed several UI components straight out of Songo, and used a similar backgroudn task approach. The Robot helped with some of the metrics probing.
+
+## Distribution Note
+This is configured to install like a Portmaster App but will not be merged into the PortMaster collection, I made this mostly to generate the exact kind of reports I wanted for my own dev work, and there is already a good tool that accomplishes what Corretto does and more. You can find that option [here](https://github.com/Knifethrower/DeviceHub).
